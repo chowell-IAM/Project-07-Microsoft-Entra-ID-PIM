@@ -122,6 +122,8 @@ The results were consistent with the existing session not recognizing the newly 
 | Successful password reset audit verification | Passed |
 | Manual role deactivation | Passed |
 | Final active assignment removal | Passed |
+| Same-session password reset following manual deactivation | Access Denied |
+| Same-session privilege removal validation | Passed |
 
 ## Audit Verification
 
@@ -147,6 +149,7 @@ A successful administrative password reset was verified through Microsoft Entra 
 - Authentication session refreshes can resolve authorization issues following role activation.
 - Audit logs provide accountability for privileged administrative actions.
 - Troubleshooting should be performed before granting additional privileges.
+- Privilege removal should be validated through functional testing within an existing authenticated session, not solely by verifying role assignment removal.
 
 ## Project Evidence
 
@@ -190,6 +193,8 @@ This additional validation reinforces Just-in-Time access, Least Privilege, and 
 This project successfully demonstrated the privileged access lifecycle using Microsoft Entra ID Privileged Identity Management, from initial eligibility through activation, approval, administrative testing, auditing, expiration, and manual deactivation.
 
 The project strengthened my practical understanding of privileged access management, identity governance, administrative role boundaries, and secure authorization troubleshooting.
+
+Additional testing confirmed that manually deactivated administrative privileges were no longer usable for the tested password reset operation within an existing authenticated session, without requiring the user to sign out and sign back in.
 
 **Project completed:** December 15, 2026
 
