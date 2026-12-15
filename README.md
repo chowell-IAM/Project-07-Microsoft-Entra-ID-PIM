@@ -154,6 +154,37 @@ Screenshots document the configuration, role assignments, activation requests, a
 
 Sensitive information, including tenant identifiers, IP addresses, object IDs, and temporary passwords, should be redacted before publication.
 
+## Additional Security Validation – Same-Session Privilege Removal
+
+Following feedback from an IAM professional on LinkedIn, additional testing was performed to validate privilege removal within an existing authenticated session.
+
+### Test Scenario
+
+- Manually deactivated Daniel Carter's Authentication Administrator role.
+- Maintained Daniel's existing authenticated session.
+- Attempted to reset Taylor Brooks's password without signing out and signing back in.
+
+### Test Results
+
+| Validation | Result |
+|---|---|
+| Manual PIM deactivation | Successful |
+| Existing session maintained | Yes |
+| Password reset after deactivation | Access Denied |
+| Additional privileges retained for tested operation | No |
+| Overall test result | PASS |
+
+The password reset attempt was denied due to insufficient administrative privileges, confirming that the removed privileges were no longer usable for the tested operation within the existing session.
+
+Exact privilege revocation latency was not measured.
+
+This additional validation reinforces Just-in-Time access, Least Privilege, and effective privilege removal.
+
+### Screenshot Evidence
+
+![Post-Deactivation Same-Session Access Denied](Project7-28-PIM-Post-Deactivation-Same-Session-Access-Denied.png)
+
+
 ## Conclusion
 
 This project successfully demonstrated the privileged access lifecycle using Microsoft Entra ID Privileged Identity Management, from initial eligibility through activation, approval, administrative testing, auditing, expiration, and manual deactivation.
